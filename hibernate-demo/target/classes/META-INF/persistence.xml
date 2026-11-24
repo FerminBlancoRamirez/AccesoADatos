@@ -8,6 +8,10 @@
         <provider>
             org.hibernate.jpa.HibernatePersistenceProvider
         </provider>
+
+        <class>com.segundo.trimestre.Actor</class>
+        <class>com.segundo.trimestre.Film</class>
+
         <properties>
             <property name="jakarta.persistence.jdbc.driver"
                 value="com.mysql.cj.jdbc.Driver" />
