@@ -3,15 +3,15 @@ package es.aula.sakila.modelo;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "category") // Tabla 'category' de Sakila
+@Table(name = "category") 
 public class Categoria {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "category_id") // Columna 'category_id'
+    @Column(name = "category_id") 
     private Integer id;
 
-    @Column(name = "name") // Columna 'name'
+    @Column(name = "name") 
     private String nombre;
 
     public Categoria() {

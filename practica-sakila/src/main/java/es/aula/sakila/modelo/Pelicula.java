@@ -17,34 +17,28 @@ public class Pelicula {
     @Column(name = "title")
     private String titulo;
 
-    // Usamos BigDecimal para dinero porque float/double pierden precisión con los decimales
     @Column(name = "rental_rate")
     private BigDecimal tarifa;
 
     @Column(name = "rental_duration")
     private Integer diasAlquiler;
 
-    // RELACIÓN 1: Muchos a Uno con Idioma
-    // fetch = FetchType.LAZY significa: "No traigas los datos del idioma de la BD 
-    // hasta que alguien llame a pelicula.getIdioma()" (ahorra memoria).
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "language_id") // Es @JoinColumn (y no @Column) porque apunta a otra entidad
+    @JoinColumn(name = "language_id") 
     private Idioma idioma;
 
-    // RELACIÓN 2: Muchos a Muchos con Categoria
-    // Usamos Set (conjunto) en vez de List para evitar categorías duplicadas automáticamente.
     @ManyToMany
     @JoinTable(
-        name = "film_category", // Nombre de la tabla puente en MySQL
-        joinColumns = @JoinColumn(name = "film_id"), // Columna que apunta a ESTA clase (Pelicula)
-        inverseJoinColumns = @JoinColumn(name = "category_id") // Columna que apunta a la OTRA clase (Categoria)
+        name = "film_category", 
+        joinColumns = @JoinColumn(name = "film_id"),
+        inverseJoinColumns = @JoinColumn(name = "category_id")
     )
     private Set<Categoria> categorias = new HashSet<>();
 
     public Pelicula() {
     }
 
-    // Getters y Setters
+
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
 

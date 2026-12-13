@@ -13,8 +13,6 @@ public class Main {
     public static void main(String[] args) {
         EntityManagerFactory emf;
         try {
-            // "sakilaPU" debe coincidir exactamente con <persistence-unit name="sakilaPU">
-            // en persistence.xml
             emf = Persistence.createEntityManagerFactory("sakilaPU");
         } catch (Exception e) {
             JOptionPane.showMessageDialog(
@@ -26,17 +24,14 @@ public class Main {
             return;
         }
 
-        // Cierra la fábrica de Hibernate automáticamente al salir de la aplicación
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             if (emf.isOpen()) {
                 emf.close();
             }
         }));
 
-        // Creamos nuestro servicio de datos con Hibernate
         Catalogo catalogo = new CatalogoHibernate(emf);
 
-        // Swing siempre debe arrancarse en su propio hilo gráfico (EDT)
         SwingUtilities.invokeLater(() -> new Ventana(catalogo));
     }
 }

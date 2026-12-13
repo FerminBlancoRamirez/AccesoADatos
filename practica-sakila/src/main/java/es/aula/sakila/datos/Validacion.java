@@ -10,7 +10,6 @@ public class Validacion {
             throw new IllegalArgumentException("No hay cambios para guardar.");
         }
 
-        // 1. Comprobar tarifa: no nula, entre 0 y 99.99, y máximo 2 decimales
         BigDecimal tarifa = cambios.getTarifa();
         if (tarifa == null) {
             throw new IllegalArgumentException("La tarifa es obligatoria.");
@@ -18,12 +17,10 @@ public class Validacion {
         if (tarifa.compareTo(BigDecimal.ZERO) < 0 || tarifa.compareTo(new BigDecimal("99.99")) > 0) {
             throw new IllegalArgumentException("La tarifa debe estar entre 0 y 99,99 €.");
         }
-        // stripTrailingZeros().scale() cuenta cuántos decimales reales tiene el número
         if (tarifa.stripTrailingZeros().scale() > 2) {
             throw new IllegalArgumentException("La tarifa puede tener como máximo dos decimales.");
         }
 
-        // 2. Comprobar duración: entre 1 y 30 días
         int dias = cambios.getDias();
         if (dias < 1 || dias > 30) {
             throw new IllegalArgumentException("La duración debe estar entre 1 y 30 días.");
